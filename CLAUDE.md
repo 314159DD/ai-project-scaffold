@@ -2,14 +2,53 @@
 
 Guidance for Claude Code when working in this repository.
 
-## Quick Orient (every session)
+## Session rituals (read this first)
 
-1. Read `plan/roadmap.md` - find the current sprint
-2. Read the active sprint file in `plan/sprints/` - macro goals + task list
-3. Check `plan/tasks/` for any open ticket referenced by the sprint
-4. Read `.GCC/main.md` + the last few entries of `.GCC/log.md` - recent decision trail
-5. If `MEMORY.md` exists: read it for cross-session user state
-6. Start working on the first non-completed task
+This project is worked in sessions. Two rituals frame every session. They are skills in `.claude/skills/` and travel with the repo.
+
+| When | Ritual | What it does |
+|---|---|---|
+| Start of every session | `/orient [ticket]` | Reads `.GCC/` and the task tracker, logs the start, briefs the user in a few bullets |
+| End of a session, or when something worth keeping comes up | `/wrap` | Proposes vault notes, writes them after the user's yes, updates `.GCC/` and the open-task list |
+
+Rules for the agent:
+
+1. **A new session starts with orient.** If the user starts working without typing `/orient`, run it yourself before the first change. It is the only entry point; do not improvise your own reading order.
+2. **A session ends with wrap.** When the user signals the end ("that's it", "tomorrow", "new chat"), offer `/wrap` in one line. Run it only when they agree.
+3. **Between the two, log decisions.** Append to `.GCC/log.md` at every decision point (see below). Wrap does not replace this.
+4. **If the skills are not loaded** (other tool, session started outside this folder): read `.claude/skills/orient/SKILL.md` or `.claude/skills/wrap/SKILL.md` and follow it step by step.
+
+Optional rituals (`/close-ticket`, `/close-sprint`) are in `.claude/skills-optional/`. They are off until someone moves them into `.claude/skills/`.
+
+## Project setup
+
+Filled in at kickoff. The rituals read this table.
+
+| Key | Value |
+|---|---|
+| Project slug | <!-- e.g. acme-portal --> |
+| Tracker | <!-- files, github or linear. files = plan/sprints + plan/tasks --> |
+| Tracker reference | <!-- github: owner/repo. linear: project name. files: leave empty --> |
+| Vault path | <!-- absolute path to the PARA vault, or "none" --> |
+
+One tracker per project. If it is `github` or `linear`, ticket status lives there and `plan/sprints/` holds goals only.
+
+## Knowledge Vault (human layer)
+
+`KNOWLEDGE.md` links this repo to its project dossier in the central PARA vault
+(`knowledge/1-projects/<project-name>/`). Repo `plan/` = machine source of truth;
+vault = human-readable narrative + `_spine.md` resume pointer, updated at `/wrap`.
+Never duplicate plan/ content into the vault - link instead.
+
+## Audience layers
+
+| Layer | Where | What |
+|---|---|---|
+| Private | `internal/` | Never share. PRIVATE banner on every file. |
+| Working | `plan/`, `notes.md`, `.GCC/` | Honest, shareable with collaborators/client. |
+| Deliverable | Outside this folder (workspace `deliverables/`) | Polished, sanitized client-facing artifact. |
+
+When writing or moving a file, place it in the layer matching its audience. Never put candid stakeholder reads or raw transcripts in `notes.md` - those go in `internal/`.
 
 ## Project
 
@@ -82,6 +121,7 @@ Two files, committed to git. Survives token limits, lets a new agent pick up whe
 .GCC/
 ├── main.md          # Objectives, milestones, active experiment branches
 ├── log.md           # OTA decision trail (max 50 entries)
+├── archive/         # Older log entries, one file per year
 └── branches/        # Experiment isolation (create only when spiking)
     └── <name>/
         ├── summary.md
@@ -107,11 +147,13 @@ Format:
 - **Action:** what you did (or left for next session)
 ```
 
-Max 50 entries. Drop the oldest when you exceed.
+Max 50 entries. When you exceed, move the oldest to `.GCC/archive/log-YYYY.md`. Nothing is deleted, so the full trail stays readable; `/orient` just does not load the archive.
 
 ### When to update `main.md`
 
+- Focus shifts → update Active Focus
 - Sprint completed → add a milestone line
+- Blocked on someone else → add or remove a line under Waiting on
 - New experiment branch → add to Active Branches
 - Branch merged/abandoned → remove from Active Branches
 
@@ -146,7 +188,7 @@ Update on sprint close.
 
 ## Sprint Close Checklist
 
-Single source of truth. `README.md` links here.
+Single source of truth. `README.md` links here. Available as one command if you enable the optional `close-sprint` skill.
 
 1. Mark all sprint tasks `completed` in the sprint file
 2. `plan/roadmap.md` - mark sprint done, update phase summary, add date

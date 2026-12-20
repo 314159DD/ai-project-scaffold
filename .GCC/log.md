@@ -4,6 +4,6 @@
 >
 > Format: `[OTA-###]` + ISO timestamp + Observation / Thought / Action.
 >
-> Most recent at bottom. Max 50 entries - drop oldest when exceeded.
+> Most recent at bottom. Max 50 entries. When exceeded, move the oldest to `archive/log-YYYY.md`.
 
 ---
