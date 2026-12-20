@@ -19,7 +19,7 @@ The folders only work if every session opens and closes the same way, and if "do
 | `/wrap` | End of a session, or mid-session when something is worth keeping | Proposes notes for the knowledge vault, writes them after your yes, updates `.GCC/` and the open-task list |
 | `/verify` | Before work is reported as done | Runs `scripts/check.sh`, then uses the change the way a user would and reports what it saw |
 
-`CLAUDE.md` tells the agent to run orient before its first change, to verify before it reports done and to offer wrap when you finish. Tools that do not load skills read the two `SKILL.md` files directly.
+`CLAUDE.md` tells the agent to run orient before its first change, to verify before it reports done and to offer wrap when you finish. Tools that do not load skills read the `SKILL.md` files directly.
 
 Two more rituals, `/close-ticket` and `/close-sprint`, are in `.claude/skills-optional/`. Move a folder into `.claude/skills/` to switch it on, or delete the folder.
 
@@ -58,6 +58,7 @@ your-project/
 ├── scripts/
 │   └── check.sh               # Every automated check, one command
 ├── .gitignore
+├── .gitattributes             # Keeps LF line endings for shell scripts
 ├── .env.example               # Copy to .env.local and fill in
 ├── notes.md                   # Human scratchpad (shareable)
 │
@@ -249,7 +250,7 @@ After the agent fills everything out, review `DELIVERABLES.md` and the open ques
 
 ## Credits
 
-`.GCC/` is inspired by [Git Context Controller](https://github.com/faugustdev/git-context-controller) (faugustdev), based on [arxiv.org/abs/2508.00031](https://arxiv.org/abs/2508.00031) - slimmed to the two files that earn their keep in practice.
+`.GCC/` is inspired by [Git Context Controller](https://github.com/faugustdev/git-context-controller) (faugustdev), based on [arxiv.org/abs/2508.00031](https://arxiv.org/abs/2508.00031) - slimmed to what earns its keep in practice: one state file and an optional decision log.
 
 ## License
 
