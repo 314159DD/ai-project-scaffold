@@ -9,12 +9,12 @@ Goal: the user is productive within 30 seconds. Read, do not rediscover. Answer 
 
 ## 1. Read the project setup
 
-Read the `## Project setup` table in `CLAUDE.md`. It tells you the tracker (`files`, `github` or `linear`), the tracker reference and the vault path. If the table still holds placeholders, say so in one line and treat the tracker as `files`.
+Read the `## Project setup` table in `CLAUDE.md`. It tells you the tracker (`files`, `github` or `linear`), the tracker reference, whether the decision log is `on` or `off`, and the vault path. If the table still holds placeholders, say so in one line, treat the tracker as `files` and the decision log as `on`.
 
 ## 2. Always read (in parallel)
 
 1. `.GCC/main.md`: objectives, active focus, milestones, active experiment branches.
-2. The last 10 entries of `.GCC/log.md`: what the previous sessions decided or left open.
+2. If the decision log is on: the last 10 entries of `.GCC/log.md`, for what the previous sessions decided or left open. If it is off: `git log --oneline -15` instead.
 3. `plan/roadmap.md`: current phase.
 4. `MEMORY.md` if it exists.
 
@@ -32,7 +32,7 @@ The tracker named in the setup table is the only source for task status. If it i
 
 ## 4. Log the start
 
-Append one entry to `.GCC/log.md` with the next free number:
+Only if the decision log is on and the session starts on a named ticket or a new line of work. Skip it for a general session; a start entry without content is noise. Append one entry to `.GCC/log.md` with the next free number:
 
 ```
 ---
@@ -47,7 +47,7 @@ Append one entry to `.GCC/log.md` with the next free number:
 Bullets, no prose:
 
 - Active focus (from `.GCC/main.md`)
-- The two or three most recent log observations, one line each
+- The two or three most recent log observations or commits, one line each
 - With a ticket: title, status, constraints from the comments, your first step
 - Without: the top open items, what is blocked, what waits on someone else
 - One line: the first thing you will do now

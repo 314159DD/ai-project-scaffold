@@ -9,7 +9,7 @@ Be terse. Answer in the user's language. The tracker and its reference are in th
 
 ## 1. Decide whether a log entry is warranted
 
-Append to `.GCC/log.md` only if one of these is true:
+Skip this step if the `Decision log` row in the Project setup table is `off`; the ticket comment in step 3 then carries the reasoning. Otherwise append to `.GCC/log.md` only if one of these is true:
 
 - You found a non-obvious constraint
 - You ruled out an approach
