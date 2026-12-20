@@ -31,7 +31,7 @@ Not vault-worthy, and where it goes instead:
 |---|---|
 | Routine ticket and PR work, bug-fix details | The ticket or PR |
 | Which ticket comes next | The tracker, or `internal/open-tasks.md` |
-| A local decision or dead end | `.GCC/log.md` |
+| A local decision or dead end | `.GCC/log.md` if the decision log is on, otherwise the ticket or the commit message |
 | What we wait on from someone else | `.GCC/main.md`, section "Waiting on" |
 | Specs, architecture, research | `plan/` |
 | Candid reads on people, raw transcripts | `internal/` |
@@ -56,8 +56,8 @@ If no vault is configured, say so and offer `notes.md` (shareable) or `internal/
 
 ## 5. Housekeeping (end of session only)
 
-1. `.GCC/log.md`: append an entry if the session held a non-trivial decision, a pivot, or stops mid-investigation (then name the next step). Over 50 entries, move the oldest to `.GCC/archive/log-YYYY.md`.
-2. `.GCC/main.md`: refresh the date and active focus, add a milestone line if one shipped.
+1. `.GCC/log.md`, only if the `Decision log` row in the Project setup table is `on`: append an entry if the session held a non-trivial decision, a pivot, or stops mid-investigation (then name the next step). Over 50 entries, move the oldest to `.GCC/archive/log-YYYY.md`.
+2. `.GCC/main.md`: refresh the date and active focus, add a milestone line if one shipped. With the decision log off, the next step for an unfinished investigation goes into Active Focus.
 3. `internal/open-tasks.md` if it exists: add new hot items, remove items done more than seven days ago.
 4. Commit the changes in `.GCC/`, `plan/` and `notes.md` with a message like `wrap: <topic>`. Push only if the user asked for it in this project.
 

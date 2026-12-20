@@ -38,4 +38,5 @@
 - [ ] Build passes clean
 - [ ] Sprint file updated
 - [ ] Branch merged to main
-- [ ] Sprint Close Checklist followed (CLAUDE.md)
+- [ ] `bash scripts/check.sh` is green
+- [ ] Sprint Close Checklist followed (`.claude/skills-optional/close-sprint/SKILL.md`)
