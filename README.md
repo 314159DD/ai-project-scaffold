@@ -7,6 +7,8 @@ Minimal project scaffolding for AI-assisted development. Four layers and two rit
 3. **`notes.md`** - human running scratchpad (committed, shareable). Ad-hoc thoughts, dated entries.
 4. **`internal/`** - **private** workspace (committed locally, never published). Candid stakeholder reads, raw transcripts, unsurfaced risks. The PRIVATE banner travels with each file.
 
+`KNOWLEDGE.md` links the repo to a central knowledge vault (Obsidian or any Markdown vault) for notes that should outlive the project. It is optional: set the vault path to "none" and `/wrap` keeps everything inside the repo.
+
 ## The two rituals
 
 The folders only work if every session opens and closes the same way. Two skills in `.claude/skills/` do that, and they come with every clone:
@@ -25,9 +27,14 @@ Two more rituals, `/close-ticket` and `/close-sprint`, are in `.claude/skills-op
 ```
 your-project/
 ├── CLAUDE.md                  # AI entry point - read every session
+├── KNOWLEDGE.md               # Bridge to the central knowledge vault
 ├── .claude/
-│   ├── skills/                # Loaded rituals: orient, wrap
-│   └── skills-optional/       # Off by default: close-ticket, close-sprint
+│   ├── skills/                # Loaded rituals
+│   │   ├── orient/SKILL.md    # /orient - open a session
+│   │   └── wrap/SKILL.md      # /wrap - capture and close
+│   └── skills-optional/       # Off by default, move into skills/ to enable
+│       ├── close-ticket/SKILL.md
+│       └── close-sprint/SKILL.md
 ├── .gitignore
 ├── .env.example               # Copy to .env.local and fill in
 ├── notes.md                   # Human scratchpad (shareable)
@@ -54,7 +61,7 @@ your-project/
 │   └── archive/               # Superseded docs
 │
 ├── .GCC/                      # AI decision memory (committed)
-│   ├── main.md                # Objectives, milestones, active branches
+│   ├── main.md                # Active focus, objectives, milestones, waiting on
 │   ├── log.md                 # OTA decision trail (max 50)
 │   ├── archive/               # Older log entries, nothing is deleted
 │   └── branches/              # Experiment isolation (only when spiking)
